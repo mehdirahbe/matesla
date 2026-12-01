@@ -1572,10 +1572,13 @@ class ChargeCostPagesTests(TestCase):
         self.assertAlmostEqual(response.context["distance"], 1000.0, places=2)
         self.assertEqual(response.context["distance_unit"], "km")
         self.assertAlmostEqual(response.context["eur_per_100"], 2.0, places=2)
+        self.assertAlmostEqual(response.context["kwh_per_100"], 5.0, places=2)
         self.assertContains(response, "Driven")
         self.assertContains(response, "1000 km")
         self.assertContains(response, "€/100 km")
+        self.assertContains(response, "kWh/100 km")
         self.assertContains(response, "2.00")
+        self.assertContains(response, "5.0")
 
         french = self.client.get(
             f"/fr/personalstats/ChargeCosts/{HV_A}?month=2026-03"
@@ -1591,7 +1594,14 @@ class ChargeCostPagesTests(TestCase):
         self.assertAlmostEqual(miles_view.context["distance"], end_mi - start_mi, places=4)
         self.assertEqual(miles_view.context["distance_unit"], "mi")
         self.assertContains(miles_view, "€/100 mi")
+        self.assertContains(miles_view, "kWh/100 mi")
         self.assertIsNotNone(miles_view.context["eur_per_100"])
+        miles_distance = end_mi - start_mi
+        self.assertAlmostEqual(
+            miles_view.context["kwh_per_100"],
+            50.0 / miles_distance * 100.0,
+            places=2,
+        )
 
         TeslaCarDataSnapshot.objects.filter(
             charging_state="Charging"
@@ -1604,6 +1614,21 @@ class ChargeCostPagesTests(TestCase):
         self.assertEqual(unpriced.status_code, 200)
         self.assertAlmostEqual(unpriced.context["distance"], end_mi - start_mi, places=4)
         self.assertIsNone(unpriced.context["eur_per_100"])
+        self.assertAlmostEqual(
+            unpriced.context["kwh_per_100"],
+            50.0 / (end_mi - start_mi) * 100.0,
+            places=2,
+        )
+
+        self.client.cookies[COOKIE_NAME] = "km"
+        missing = self.client.get(
+            f"/en/personalstats/ChargeCosts/{HV_A}?month=2015-06"
+        )
+        self.assertEqual(missing.status_code, 200)
+        self.assertIsNone(missing.context["distance"])
+        self.assertIsNone(missing.context["eur_per_100"])
+        self.assertIsNone(missing.context["kwh_per_100"])
+        self.assertContains(missing, "kWh/100 km")
 
     def test_charges_onboarding_when_unpriced(self):
         from matesla.models.TeslaCarDataSnapshot import TeslaCarDataSnapshot

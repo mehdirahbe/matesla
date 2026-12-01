@@ -435,7 +435,10 @@ if it is ≤ 7 days old (`_ODO_PRIOR_MAX_GAP`). A months-long TeslaFi/offline
 hole must not dump all intervening km into the year. One lonely sample,
 no in-window samples, or a negative delta → `None` (unknown, `—`), not 0.
 Two samples at the same odometer → true 0 (parked). €/100 km only when
-distance > 0, there are sessions, and `unpriced_kwh == 0`.
+distance > 0, there are sessions, and `unpriced_kwh == 0`. kWh/100 uses
+the same displayed distance and **all** session kWh in the window (priced
+and unpriced): a missing tariff must not hide energy the car took. It is
+blank when distance is missing or not positive, including a true 0 km park.
 
 Odometer in the DB is **miles** (Fleet / TeslaFi). Convert only at display
 (`matesla.units`, cookie `matesla_distance_unit`, default km).

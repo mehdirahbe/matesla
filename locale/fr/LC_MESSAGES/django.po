@@ -1603,6 +1603,10 @@ msgstr "Part chiffrée"
 msgid "Driven"
 msgstr "Parcourus"
 
+#, python-format
+msgid "kWh/100 %(unit)s"
+msgstr "kWh/100 %(unit)s"
+
 msgid "Date"
 msgstr "Date"
 

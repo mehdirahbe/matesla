@@ -1568,6 +1568,10 @@ msgstr "Andel prissatt"
 msgid "Driven"
 msgstr "Kjørt"
 
+#, python-format
+msgid "kWh/100 %(unit)s"
+msgstr "kWh/100 %(unit)s"
+
 msgid "Date"
 msgstr "Date"
 

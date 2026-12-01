@@ -1583,6 +1583,10 @@ msgstr "Aandeel beprijsd"
 msgid "Driven"
 msgstr "Gereden"
 
+#, python-format
+msgid "kWh/100 %(unit)s"
+msgstr "kWh/100 %(unit)s"
+
 msgid "Date"
 msgstr "Date"
 

@@ -22,6 +22,7 @@
     }
     .charges-kpi span { display: block; font-size: 0.75rem; color: var(--app-muted); text-transform: uppercase; letter-spacing: .04em; }
     .charges-kpi strong { font-size: 1.25rem; }
+    .charges-kpi__next { margin-top: 0.65rem; }
     .charges-places { margin-bottom: 1.15rem; }
     .charges-places__label {
         font-size: 0.75rem; color: var(--app-muted); text-transform: uppercase;
@@ -153,7 +154,12 @@
     <div class="charges-kpi"><span>{% trans 'kWh unpriced' %}</span><strong>{% if unpriced_kwh is not None %}{{ unpriced_kwh|floatformat:1 }}{% else %}—{% endif %}</strong></div>
     <div class="charges-kpi"><span>{% trans 'Share priced' %}</span><strong>{% if pct_priced is not None %}{{ pct_priced|floatformat:0 }} %{% else %}—{% endif %}</strong></div>
     <div class="charges-kpi"><span>{% trans 'Driven' %}</span><strong>{% if distance is not None %}{{ distance|floatformat:0 }} {{ distance_unit }}{% else %}—{% endif %}</strong></div>
-    <div class="charges-kpi"><span>€/100 {{ distance_unit }}</span><strong>{% if eur_per_100 is not None %}{{ eur_per_100|floatformat:2 }} €{% else %}—{% endif %}</strong></div>
+    <div class="charges-kpi">
+        <span>€/100 {{ distance_unit }}</span>
+        <strong>{% if eur_per_100 is not None %}{{ eur_per_100|floatformat:2 }} €{% else %}—{% endif %}</strong>
+        <span class="charges-kpi__next">{% blocktrans with unit=distance_unit %}kWh/100 {{ unit }}{% endblocktrans %}</span>
+        <strong>{% if kwh_per_100 is not None %}{{ kwh_per_100|floatformat:1 }}{% else %}—{% endif %}</strong>
+    </div>
 </div>
 
 {% if needs_onboarding %}

@@ -1600,6 +1600,10 @@ msgstr "Anteil bewertet"
 msgid "Driven"
 msgstr "Gefahren"
 
+#, python-format
+msgid "kWh/100 %(unit)s"
+msgstr "kWh/100 %(unit)s"
+
 msgid "Date"
 msgstr "Date"
 

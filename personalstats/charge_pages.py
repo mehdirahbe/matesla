@@ -1312,6 +1312,11 @@ def ChargeCosts(request, hashedVin):
         and not unpriced_kwh
     ):
         eur_per_100 = total_eur / distance * 100.0
+    # All kWh added in the window, priced or not. A missing tariff must not
+    # hide energy the car took. €/100 stays blank until every kWh is priced.
+    kwh_per_100 = None
+    if distance is not None and distance > 0:
+        kwh_per_100 = kwh_all / distance * 100.0
     context.update(
         {
             "hashedVin": hashedVin,
@@ -1337,6 +1342,7 @@ def ChargeCosts(request, hashedVin):
             "distance": distance,
             "distance_unit": distance_unit,
             "eur_per_100": eur_per_100,
+            "kwh_per_100": kwh_per_100,
             "needs_onboarding": needs_onboarding,
             "unpriced_clusters": _unpriced_clusters(rows) if needs_onboarding else [],
             "allow_setup": is_writable_request(request),
